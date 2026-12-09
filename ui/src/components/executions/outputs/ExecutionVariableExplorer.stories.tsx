@@ -232,7 +232,7 @@ export const InsideEditorPanel: Story = {
         setup() {
             const tab = (uid: string, label: string, icon: Component, component: Component) => ({uid, button: {label, icon: markRaw(icon)}, component: markRaw(component)})
             const code = tab("code", "Flow Code", CodeTags, () => <div />)
-            const outputs = tab("outputs", "Playground", FlaskOutline, () => <ExecutionVariableExplorer />)
+            const outputs = tab("outputs", "Playground", FlaskOutline, () => <ExecutionVariableExplorer hideDebugger />)
             const panels = [
                 {tabs: [code], activeTab: code, size: 50},
                 {tabs: [outputs], activeTab: outputs, size: 50},

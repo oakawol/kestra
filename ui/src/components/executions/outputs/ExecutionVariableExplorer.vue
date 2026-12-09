@@ -141,7 +141,7 @@
                 />
                 <ReuseViewer v-if="detailOpen" />
             </div>
-            <KsCollapse v-model="debugOpen" class="variable-explorer__mobile-debug">
+            <KsCollapse v-if="!hideDebugger" v-model="debugOpen" class="variable-explorer__mobile-debug">
                 <KsCollapseItem name="expression" :title="$t('variable_explorer.expression')">
                     <ExpressionDebugger
                         hideTitle
@@ -175,7 +175,7 @@
             </KsSplitterPanel>
 
             <!-- Right: evaluate a Pebble expression against the live execution -->
-            <KsSplitterPanel v-model:size="rightWidth" :min="'20%'" :max="'40%'" class="variable-explorer__panel variable-explorer__panel--debug">
+            <KsSplitterPanel v-if="!hideDebugger" v-model:size="rightWidth" :min="'20%'" :max="'40%'" class="variable-explorer__panel variable-explorer__panel--debug">
                 <div class="debug">
                     <ExpressionDebugger
                         :execution="execution"
@@ -237,6 +237,7 @@
             taskId: string;
             outputs: Record<string, unknown>;
         };
+        hideDebugger?: boolean;
         sidebarWidth?: string;
         debugWidth?: string;
     }>(), {
@@ -682,7 +683,7 @@
         const width = entry.contentRect.width
         if (!width) return
         stopSidebarFloor()
-        const sidebarWidth = width * (1 - parseFloat(props.debugWidth) / 100) * parseFloat(props.sidebarWidth) / 100
+        const sidebarWidth = width * (1 - (props.hideDebugger ? 0 : parseFloat(props.debugWidth)) / 100) * parseFloat(props.sidebarWidth) / 100
         if (sidebarWidth < SIDEBAR_MIN_WIDTH_PX) leftWidth.value = `${SIDEBAR_MIN_WIDTH_PX}px`
     })
 
